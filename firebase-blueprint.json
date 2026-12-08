@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student profile information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "roll": { "type": "string" },
+        "studentId": { "type": "string" },
+        "className": { "type": "string" },
+        "section": { "type": "string" },
+        "group": { "type": "string" },
+        "session": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "motherName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "gender": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "roll", "studentId", "className", "session", "createdAt"]
+    },
+    "ExamResult": {
+      "title": "Exam Result",
+      "description": "Examination results for a student in a specific term",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "term": { "type": "string" },
+        "marks": { "type": "object" },
+        "attendance": {
+          "type": "object",
+          "properties": {
+            "schoolDays": { "type": "number" },
+            "present": { "type": "number" },
+            "absent": { "type": "number" },
+            "behaviour": { "type": "string" }
+          }
+        },
+        "comments": { "type": "string" },
+        "sectionMerit": { "type": "string" },
+        "classMerit": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "studentId", "term", "marks", "updatedAt"]
+    },
+    "SchoolSettings": {
+      "title": "School Settings",
+      "description": "Global configuration for the school and result generation",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string" },
+        "shortName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "address": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "currentTerm": { "type": "string" },
+        "currentSession": { "type": "string" },
+        "resultPublishDate": { "type": "string" },
+        "resultPrintDate": { "type": "string" },
+        "softwareCredit": { "type": "string" },
+        "calculationRules": { "type": "object" },
+        "signatories": { "type": "object" }
+      }
+    },
+    "SubjectList": {
+      "title": "Subject List",
+      "description": "Wrapper for the list of subjects and per-class subject overrides",
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "classSubjects": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/isc_students/{studentId}": {
+      "schema": "Student",
+      "description": "Collection of student records"
+    },
+    "/isc_results/{resultId}": {
+      "schema": "ExamResult",
+      "description": "Collection of exam results"
+    },
+    "/isc_config/school_settings": {
+      "schema": "SchoolSettings",
+      "description": "Global school settings"
+    },
+    "/isc_config/subjects": {
+      "schema": "SubjectList",
+      "description": "Configuration for subjects"
+    }
+  }
+}

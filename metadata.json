@@ -1,0 +1,8 @@
+{
+  "name": "Remix ISC Result Card \u0026 Progress Report Management",
+  "description": "Comprehensive school result card generator and student report system matching the official ISC format with dynamic marks calculation, bulk student import, Word and PDF export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
