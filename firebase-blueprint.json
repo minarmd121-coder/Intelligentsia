@@ -80,6 +80,19 @@
           "type": "object"
         }
       }
+    },
+    "SyncMeta": {
+      "title": "Sync Metadata",
+      "description": "Tracks one-time initialization and full cloud sync metadata",
+      "type": "object",
+      "properties": {
+        "initialized": { "type": "boolean" },
+        "seededAt": { "type": "string" },
+        "verifiedAt": { "type": "string" },
+        "lastFullSyncAt": { "type": "string" },
+        "studentCount": { "type": "number" },
+        "resultCount": { "type": "number" }
+      }
     }
   },
   "firestore": {
@@ -98,6 +111,10 @@
     "/isc_config/subjects": {
       "schema": "SubjectList",
       "description": "Configuration for subjects"
+    },
+    "/isc_config/sync_meta": {
+      "schema": "SyncMeta",
+      "description": "Sentinel document preventing duplicate seeding and tracking cloud syncs"
     }
   }
 }
